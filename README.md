@@ -4,6 +4,7 @@ What is this?
 
 A dashboard for young professionals who live in Rutherford, NJ (or are moving there) and work in Midtown Manhattan, deciding how to commute: NJ Transit train (Rutherford station to New York Penn, via Secaucus), NJ Transit bus (Rutherford to Port Authority), or driving. It compares monthly cost and travel time, and benchmarks Rutherford against Bergen County and New Jersey.
 
+Dashboard: https://lgilhawley.shinyapps.io/rutherford-commute/
 
 Where did the data come from?
 
