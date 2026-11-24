@@ -1,0 +1,6 @@
+date,weekday,depart_time,minutes,origin,destination,method,note
+2026-11-30,Monday,08:00,43,Rutherford station,New York Penn Station,"Google Maps typical traffic (Depart at 8:00 AM), checked 2026-11-24",
+2026-12-01,Tuesday,08:00,51,Rutherford station,New York Penn Station,"Google Maps typical traffic (Depart at 8:00 AM), checked 2026-11-24",
+2026-12-02,Wednesday,08:00,46,Rutherford station,New York Penn Station,"Google Maps typical traffic (Depart at 8:00 AM), checked 2026-11-24",
+2026-12-03,Thursday,08:00,48,Rutherford station,New York Penn Station,"Google Maps typical traffic (Depart at 8:00 AM), checked 2026-11-24",
+2026-12-04,Friday,08:00,41,Rutherford station,New York Penn Station,"Google Maps typical traffic (Depart at 8:00 AM), checked 2026-11-24",

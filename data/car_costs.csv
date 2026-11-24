@@ -1,0 +1,8 @@
+item,amount,unit,source,date_checked
+lincoln_tunnel_toll,16.79,dollars per day,"Port Authority of NY and NJ, E-ZPass peak toll for cars, effective January 4, 2026 (charged eastbound only, so once per workday)",2026-11-24
+congestion_toll,6.00,dollars per day,"MTA Congestion Relief Zone toll calculator: passenger vehicle, E-ZPass, peak, entering through the Lincoln Tunnel ($9 toll minus the Lincoln Tunnel crossing credit)",2026-11-24
+gas_price,3.8759,dollars per gallon,"AAA New Jersey average, regular gasoline, price as of November 19, 2026",2026-11-24
+mpg,31,miles per gallon,"2018 Nissan Altima (family car), combined miles per gallon rating",2026-11-24
+round_trip_miles,22,miles,"Google Maps driving directions, Rutherford train station to New York Penn Station (about 11 miles each way, x 2)",2026-11-24
+parking,460.20,dollars per month,"Average monthly price of 5 garages near New York Penn Station on SpotHero, total price with fees (see data/parking_garages.csv)",2026-11-24
+workdays,21,days per month,"Assumption: about 21 weekdays in a month",2026-11-24
