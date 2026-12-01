@@ -1,5 +1,5 @@
 # scripts/01_import.R
-# Reads two sources from the files in data/ and writes clean CSVs for each.
+# Reads four sources from the files in data/ and writes clean CSVs for each.
 #
 #   Source 1: U.S. Census Bureau, American Community Survey 2020-2024 (5-year), table B08301, Means
 #             of Transportation to Work, for New Jersey, Bergen County, and every New Jersey town
@@ -12,12 +12,12 @@
 #
 #   Source 2: NJ Transit, Tickets and Fares, monthly pass prices (rail: Rutherford to New York Penn
 #             Station; bus: Rutherford to the Port Authority Bus Terminal). Checked on njtransit.com
-#             on [date]. There is no file to download, so I typed the prices into a small CSV
+#             on Nov 6, 2026. There is no file to download, so I typed the prices into a small CSV
 #             (the README lists every step).
 #             In:  data/njt_fares.csv (typed by hand)
 #             Out: data/fares_clean.csv, one row per mode
-
-
+#   
+#   Sources 3-4 (NJ Transit travel times and driving, typed by hand) are described in their own sections below.
 # Packages ---------------------------------------------------------------------------------------
 
 library(tidyverse)
@@ -152,6 +152,103 @@ fares_clean |>
   filter(n > 1)
 
 
+# Source 3: NJ Transit travel times (typed by hand) ----------------------------------------------
+#
+#   NJ Transit Trip Planner (njtransit.com), checked November 24, 2026, for departures from
+#   Rutherford between 6:00 and 9:00 AM on Tuesday, December 1, 2026. There is no file to
+#   download, so I typed each trip into a small CSV (the README lists every step).
+#   Train: Rutherford station to New York Penn Station (changing at Secaucus Junction)
+#   Bus: Rutherford to the Port Authority Bus Terminal
+#   In:  data/transit_times.csv (typed by hand)
+#   Out: data/transit_times_clean.csv, one row per trip
+
+transit_raw <- read_csv(
+  "data/transit_times.csv",
+  col_types = cols(.default = col_character())                   # Set default column to character
+)
+
+# One row is one morning trip. Expect 15 rows (6 trains, 9 buses) and 7 columns, all character.
+dim(transit_raw)
+names(transit_raw)
+summary(transit_raw)
+
+# Turn the minutes into a number and keep the columns the figure needs
+transit_clean <- transit_raw |>
+  mutate(minutes = as.numeric(minutes)) |>
+  select(mode, depart_time, minutes)
+
+# Expect 15 rows and 3 columns; minutes from 29 to 36
+dim(transit_clean)
+summary(transit_clean)
+
+# 6 trains and 9 buses
+transit_clean |>
+  count(mode)
+
+
+# Source 4: Driving (typed by hand) --------------------------------------------------------------
+#
+#   No file to download, so I typed these into small CSVs (the README lists every step):
+#   data/drive_times.csv: Google Maps, Rutherford station to New York Penn Station, leaving at
+#     8:00 AM, typical traffic, 5 weekdays (checked November 24, 2026)
+#   data/car_costs.csv: one row per cost item, each with its source: Lincoln Tunnel toll (Port
+#     Authority), congestion toll (MTA), gas price (AAA), miles per gallon, round-trip miles
+#     (Google Maps), parking (average of the 5 garages in data/parking_garages.csv), workdays
+#   Out: data/drive_times_clean.csv, one row per drive
+#        data/car_cost_clean.csv, one row: the monthly cost of driving
+
+drive_raw <- read_csv(
+  "data/drive_times.csv",
+  col_types = cols(.default = col_character())
+)
+
+car_costs_raw <- read_csv(
+  "data/car_costs.csv",
+  col_types = cols(.default = col_character())
+)
+
+# One row is one weekday drive. Expect 5 rows and 8 columns.
+dim(drive_raw)
+names(drive_raw)
+
+# One row is one cost item. Expect 7 rows and 5 columns.
+dim(car_costs_raw)
+car_costs_raw
+
+
+# The drives, in the same columns as the train and bus trips
+drive_clean <- drive_raw |>
+  mutate(
+    mode = "car",
+    minutes = as.numeric(minutes)
+  ) |>
+  select(mode, depart_time, minutes)
+
+# Expect 5 rows and 3 columns; minutes from 41 to 51
+dim(drive_clean)
+summary(drive_clean)
+
+
+# One row with a column for each cost item, then add them up for a month:
+#   tolls:   (Lincoln Tunnel + congestion toll) x workdays
+#   gas:     round-trip miles x workdays / miles per gallon x price per gallon
+#   parking: monthly price
+car_cost_clean <- car_costs_raw |>
+  mutate(amount = as.numeric(amount)) |>
+  select(item, amount) |>
+  pivot_wider(names_from = item, values_from = amount) |>
+  mutate(
+    mode = "car",
+    monthly_cost = (lincoln_tunnel_toll + congestion_toll) * workdays +
+      round_trip_miles * workdays / mpg * gas_price +
+      parking
+  )
+
+# Expect 1 row and 9 columns; monthly_cost about 996.55
+dim(car_cost_clean)
+car_cost_clean$monthly_cost
+
+
 # Save -------------------------------------------------------------------------------------------
 
 write_csv(commute_clean, "data/commute_clean.csv")
@@ -161,3 +258,9 @@ write_csv(commute_clean_bergen, "data/commute_clean_bergen.csv")
 write_csv(commute_clean_nj, "data/commute_clean_nj.csv")
 
 write_csv(fares_clean, "data/fares_clean.csv")
+
+write_csv(transit_clean, "data/transit_times_clean.csv")
+
+write_csv(drive_clean, "data/drive_times_clean.csv")
+
+write_csv(car_cost_clean, "data/car_cost_clean.csv")

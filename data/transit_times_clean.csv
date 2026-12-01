@@ -1,0 +1,16 @@
+mode,depart_time,minutes
+train,06:14,30
+train,06:41,29
+train,07:10,29
+train,07:46,34
+train,08:11,31
+train,08:52,32
+bus,06:17,29
+bus,06:39,36
+bus,06:49,36
+bus,06:59,36
+bus,07:07,36
+bus,07:15,36
+bus,07:31,36
+bus,08:23,36
+bus,08:39,35

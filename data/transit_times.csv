@@ -1,0 +1,16 @@
+mode,depart_time,minutes,origin,destination,source,date_checked
+train,06:14,30,Rutherford station,New York Penn Station (transfer at Secaucus),"NJ Transit Trip Planner, departures 6-9 AM on Tuesday, December 1, 2026",2026-11-24
+train,06:41,29,Rutherford station,New York Penn Station (transfer at Secaucus),"NJ Transit Trip Planner, departures 6-9 AM on Tuesday, December 1, 2026",2026-11-24
+train,07:10,29,Rutherford station,New York Penn Station (transfer at Secaucus),"NJ Transit Trip Planner, departures 6-9 AM on Tuesday, December 1, 2026",2026-11-24
+train,07:46,34,Rutherford station,New York Penn Station (transfer at Secaucus),"NJ Transit Trip Planner, departures 6-9 AM on Tuesday, December 1, 2026",2026-11-24
+train,08:11,31,Rutherford station,New York Penn Station (transfer at Secaucus),"NJ Transit Trip Planner, departures 6-9 AM on Tuesday, December 1, 2026",2026-11-24
+train,08:52,32,Rutherford station,New York Penn Station (transfer at Secaucus),"NJ Transit Trip Planner, departures 6-9 AM on Tuesday, December 1, 2026",2026-11-24
+bus,06:17,29,Rutherford,Port Authority Bus Terminal,"NJ Transit Trip Planner, departures 6-9 AM on Tuesday, December 1, 2026",2026-11-24
+bus,06:39,36,Rutherford,Port Authority Bus Terminal,"NJ Transit Trip Planner, departures 6-9 AM on Tuesday, December 1, 2026",2026-11-24
+bus,06:49,36,Rutherford,Port Authority Bus Terminal,"NJ Transit Trip Planner, departures 6-9 AM on Tuesday, December 1, 2026",2026-11-24
+bus,06:59,36,Rutherford,Port Authority Bus Terminal,"NJ Transit Trip Planner, departures 6-9 AM on Tuesday, December 1, 2026",2026-11-24
+bus,07:07,36,Rutherford,Port Authority Bus Terminal,"NJ Transit Trip Planner, departures 6-9 AM on Tuesday, December 1, 2026",2026-11-24
+bus,07:15,36,Rutherford,Port Authority Bus Terminal,"NJ Transit Trip Planner, departures 6-9 AM on Tuesday, December 1, 2026",2026-11-24
+bus,07:31,36,Rutherford,Port Authority Bus Terminal,"NJ Transit Trip Planner, departures 6-9 AM on Tuesday, December 1, 2026",2026-11-24
+bus,08:23,36,Rutherford,Port Authority Bus Terminal,"NJ Transit Trip Planner, departures 6-9 AM on Tuesday, December 1, 2026",2026-11-24
+bus,08:39,35,Rutherford,Port Authority Bus Terminal,"NJ Transit Trip Planner, departures 6-9 AM on Tuesday, December 1, 2026",2026-11-24

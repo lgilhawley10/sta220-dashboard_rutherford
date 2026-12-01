@@ -10,10 +10,27 @@ library(tidyverse)
 
 # Save your cleaned data in app/data/, then delete the # below.
 # Yes, you will have cleaned data in two places in your repo.
+
+# Figure 1. Made by scripts/02_merge.R. One row is one place (Rutherford or Bergen County) and one mode (bus, car, or train): 6 rows.
 commute_merged <- read_csv(
   "data/commute_merged.csv",
   col_types = cols(geo_id = col_character())
 )
+
+# Figure 2. Made by scripts/02_merge.R. One row is one trip (train, bus, or car): 20 rows.
+time_cost_merged <- read_csv(
+  "data/time_cost_merged.csv",
+  col_types = cols(depart_time = col_character())
+)
+
+# The typical trip for each mode, for the labels on Figure 2
+labels <- time_cost_merged |>
+  group_by(mode) |>
+  summarize(
+    average_minutes = round(mean(minutes)),
+    monthly_cost = round(mean(monthly_cost))
+  ) |>
+  mutate(label = paste0(str_to_title(mode), ": about ", average_minutes, "min, $", monthly_cost, " a month"))
 
 # The UI (what the reader sees) ------------------------------------------------------------------
 
@@ -26,12 +43,15 @@ ui <- fluidPage(
   selectInput(inputId = "pick", label = "Which way are you thinking of getting to work?", choices = unique(commute_merged$mode)),
   
   h3("Figure 1. How Rutherford gets to work, compared with Bergen County"),
-  plotOutput(outputId = "fig_1"),
+  plotOutput(outputId = "fig_1", height ="600px"),
   p("Rutherford commuters take the train almost 3 times as often as commuters across Bergen County (6.1% vs. 2.2%) and the bus about 1.5 times as often (13.3% vs. 9.1%), and they drive less (71% vs. 81.4%). Taking transit is common in Rutherford, and more of your neighbors take the bus than the train."),
   
-  h3("What this dashboard cannot tell you"),
-  p("How long each trip takes or how reliable the trains and buses are. The Census numbers are survey estimates, and Rutherford is a small town.")
+  h3("Figure 2. Travel time and monthly cost"),
+  plotOutput(outputId = "fig_2", height ="600px"),
+  p("The train is the fastest (about 31 minutes to Penn Station) at $260 a month. The bus takes about 4 minutes longer (about 35 minutes to Port Authority) but costs $110 less, at $150. Driving is the slowest (about 46 minutes) and costs about $997 a month in tolls, gas, and parking: almost four times the train."),
   
+  h3("What this dashboard cannot tell you"),
+  p("The times are what the schedule and Google Maps expect, not delays on a bad day. They also leave out getting to the station and the walk or subway after you arrive in Manhattan. Driving costs are estimates based on one car (31 miles per gallon) and the average price of 5 garages near Penn Station. The Census numbers come from a survey of a small town, so they are not exact.")  
 )
 
 
@@ -72,6 +92,47 @@ server <- function(input, output) {
     
   })
   
+  output$fig_2 <- renderPlot({
+    
+    ggplot(
+      time_cost_merged,
+      aes(
+        x = minutes,
+        y = monthly_cost,
+        colour = mode
+      )
+    ) +
+      geom_point(aes(alpha = mode == input$pick), size = 4) +             # the mode the reader picked stays solid
+      geom_text(
+        data = labels,
+        aes(x = average_minutes, y = monthly_cost, label = label),
+        vjust = -1.2,
+        size = 5
+      ) +
+      scale_colour_manual(
+        values = c("train" = "#1f4e79", "bus" = "#2e8b57", "car" = "#b22222"),
+        guide = "none"
+      ) +
+      scale_alpha_manual(values = c(`TRUE` = 0.8, `FALSE` = 0.2), guide = "none") +   # the other modes fade
+      scale_x_continuous(limits = c(25, 55)) +
+      scale_y_continuous(limits = c(0, 1100), labels = scales::dollar) +
+      labs(
+        title    = "The bus costs $110 a month less than the train and takes about 4 minutes longer;\ndriving is the slowest and costs almost four times as much as the train",
+        subtitle = "Each point is one trip from Rutherford to Midtown leaving between 6 and 9 AM on a weekday.",
+        x        = "Travel time (minutes)",
+        y        = "Monthly cost",
+        caption  = paste0(
+          "Sources: NJ Transit Trip Planner (Tuesday, December 1, 2026) and fares (November 2026); Google Maps,\n",
+          "typical traffic at 8 AM; Port Authority and MTA tolls, AAA gas price, SpotHero parking (November 2026).\n",
+          "Train to New York Penn Station (change at Secaucus); bus to Port Authority; car to Penn Station."
+        )
+      ) +
+      theme(
+        plot.title.position = "plot",                                     # line the title up with the left edge
+        text = element_text(size = 14)                                    # bigger text for a web page
+      )
+    
+  })
 }
 
 
