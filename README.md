@@ -1,6 +1,4 @@
 **Train, Bus, or Car? Commuting from Rutherford to Midtown Manhattan.** My final project for STA 220.
-The scripts sit in `scripts/`, the dashboard in `app/`, and each script is numbered in the order to
-run it.
 
 ## What is this?
 
