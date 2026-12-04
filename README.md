@@ -1,8 +1,10 @@
+# sta220-dashboard_rutherford
+
 **Train, Bus, or Car? Commuting from Rutherford to Midtown Manhattan.** My final project for STA 220.
 
 ## What is this?
 
-A dashboard for people who lives in Rutherford, New Jersey (Bergen County), and work
+A dashboard for people who live in Rutherford, New Jersey (Bergen County), and work
 in Midtown Manhattan, deciding how to get to work: the NJ Transit train (Rutherford to New York Penn
 Station), the NJ Transit bus (Rutherford to the Port Authority Bus Terminal), or driving. Figure 1
 shows how Rutherford commuters get to work next to the benchmark, Bergen County. Figure 2 puts each
@@ -32,7 +34,7 @@ November 6, 2026.
 - Typed by hand into `data/transit_times.csv`.
 
 **Source 4. Driving time and monthly cost.** Typed by hand; each row has its source and date.
-- `data/drive_times.csv`: Google Maps, leaving at 8:00 AM, 5 weekdays, checked November 24, 2026.
+- `data/drive_times.csv`: Google Maps, every 15 minutes from 6:00 to 9:00 AM on Tuesday, December 8, 2026 (the middle of Google's typical range), checked December 4, 2026.
 - `data/car_costs.csv`: Lincoln Tunnel toll (Port Authority), congestion toll (MTA), gas price
   (AAA New Jersey), 31 mpg (2018 Nissan Altima), 22 miles round trip (Google Maps), and parking.
 - `data/parking_garages.csv`: 5 garages near Penn Station (SpotHero, November 24, 2026); their
@@ -61,7 +63,7 @@ Open `sta220-dashboard_rutherford.Rproj`, then run the scripts in order: `script
 from `data/` and writes a file, so each can be run on its own once the scripts before it have been
 run once. To open the dashboard, open `app/app.R` and click Run App.
 
-Made with R version 4.6.1, tidyverse version 2.0.0, and shiny. No other packages.
+Made with R version 4.6.1, tidyverse version 2.0.0, shiny, and ggiraph (for the hover labels in the app).
 
 ## What does each script do?
 
