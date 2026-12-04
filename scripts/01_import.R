@@ -189,8 +189,9 @@ transit_clean |>
 # Source 4: Driving (typed by hand) --------------------------------------------------------------
 #
 #   No file to download, so I typed these into small CSVs (the README lists every step):
-#   data/drive_times.csv: Google Maps, Rutherford station to New York Penn Station, leaving at
-#     8:00 AM, typical traffic, 5 weekdays (checked November 24, 2026)
+#   #   data/drive_times.csv: Google Maps, Rutherford station to New York Penn Station, every 15
+#     minutes from 6:00 to 9:00 AM on Tuesday, December 8, 2026; Google gives a range, so I use
+#     the middle (checked December 4, 2026)
 #   data/car_costs.csv: one row per cost item, each with its source: Lincoln Tunnel toll (Port
 #     Authority), congestion toll (MTA), gas price (AAA), miles per gallon, round-trip miles
 #     (Google Maps), parking (average of the 5 garages in data/parking_garages.csv), workdays
@@ -207,7 +208,7 @@ car_costs_raw <- read_csv(
   col_types = cols(.default = col_character())
 )
 
-# One row is one weekday drive. Expect 5 rows and 8 columns.
+# One row is one drive. Expect 13 rows and 9 columns.
 dim(drive_raw)
 names(drive_raw)
 
@@ -220,11 +221,11 @@ car_costs_raw
 drive_clean <- drive_raw |>
   mutate(
     mode = "car",
-    minutes = as.numeric(minutes)
+    minutes = (as.numeric(minutes_low) + as.numeric(minutes_high))/2
   ) |>
   select(mode, depart_time, minutes)
 
-# Expect 5 rows and 3 columns; minutes from 41 to 51
+# Expect 13 rows and 3 columns; minutes from 31.5 to 47.5
 dim(drive_clean)
 summary(drive_clean)
 

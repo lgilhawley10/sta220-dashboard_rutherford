@@ -70,9 +70,9 @@ fig2 <- ggplot(
     x        = "Travel time (minutes)",
     y        = "Monthly cost",
     caption  = paste0(
-      "Sources: NJ Transit Trip Planner (Tuesday, December 1, 2026) and fares (November 2026); Google Maps,\n",
-      "typical traffic at 8 AM; Port Authority and MTA tolls, AAA gas price, SpotHero parking (November 2026).\n",
-      "Train to New York Penn Station (change at Secaucus); bus to Port Authority; car to Penn Station."
+      "Sources: NJ Transit Trip Planner (Tuesday, December 1, 2026) and fares (November 2026); Google Maps, typical\n",
+      "traffic, every 15 minutes from 6 to 9 AM, the middle of its range (Tuesday, December 8, 2026); Port Authority and\n",
+      "MTA tolls, AAA gas price, SpotHero parking (November 2026). Train to Penn Station; bus to Port Authority; car to Penn Station."
     ),
     # alt text does not show on the plot; a Shiny app can pass it to screen readers
     alt      = paste(
