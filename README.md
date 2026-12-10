@@ -33,28 +33,31 @@ B08301, Means of Transportation to Work.**
 **Source 2. NJ Transit, monthly pass prices.** Fare Finder on https://www.njtransit.com, checked
 November 6, 2026.
 - Train $260 (Rutherford to New York Penn Station), bus $150 (Rutherford to Port Authority).
-- Typed by hand into `data/njt_fares.csv`. Screenshot in `data/screenshots/`.
+- Typed by hand into `data/njt_fares.csv`.
 
-**Source 3. NJ Transit Trip Planner, travel times.** Trip Planner on https://www.njtransit.com,
+**Source 3. NJ Transit Trip Planner, travel times.** https://www.njtransit.com/trip-planner-to,
 checked November 24, 2026.
 - Every train (6) and bus (9) leaving Rutherford between 6:00 and 9:00 AM on Tuesday, December 1,
-  2026: scheduled minutes from departure to arrival.
-- Typed by hand into `data/transit_times.csv`. Screenshots in `data/screenshots/`.
+  2026: scheduled minutes from departure to arrival. To check: enter Rutherford to New York Penn
+  Station (train) or Port Authority Bus Terminal (bus), any Tuesday, 6:00 to 9:00 AM.
+- Typed by hand into `data/transit_times.csv`.
 
 **Source 4. Driving time and monthly cost.** Typed by hand; each row has its source and date.
-- `data/drive_times.csv`: Google Maps (https://www.google.com/maps), Rutherford station to New York
-  Penn Station, **Depart at** every 15 minutes from 6:00 to 9:00 AM on Tuesday, December 8, 2026
-  (13 drives), checked December 4, 2026. Google gives a typical range (for example, 18 to 45
-  minutes at 6:00 AM), so I typed both ends and the script uses the middle.
+- `data/drive_times.csv`: Google Maps, Rutherford to New York Penn Station, **Depart at** every 15
+  minutes from 6:00 to 9:00 AM on Tuesday, December 8, 2026 (13 drives), checked December 4, 2026.
+  The 6:00 AM search: https://www.google.com/maps/dir/Rutherford,+New+Jersey/Penn+Station,+New+York,+NY+10119/@40.7889894,-74.2159013,11z/data=!3m2!4b1!5s0x89c257298d491215:0x18eedea375c1f52c!4m17!4m16!1m5!1m1!1s0x89c2f8a3d5ad4a91:0xcc06685dd9371d00!2m2!1d-74.1070537!2d40.8262504!1m5!1m1!1s0x89c259ae15b2adcb:0x7955420634fd7eba!2m2!1d-73.993519!2d40.750568!2m3!6e0!7e2!8j1796709600
+  (change the time to see the others). Google gives a typical range (for example, 18 to 45 minutes
+  at 6:00 AM), so I typed both ends and the script uses the middle.
 - `data/car_costs.csv`: Lincoln Tunnel E-ZPass peak toll, $16.79 (Port Authority of NY and NJ,
   https://www.panynj.gov/tolls); Congestion Relief Zone toll after the $3 Lincoln Tunnel crossing
   credit, $6.00 (MTA, https://www.mta.info/fares-tolls/tolls/congestion-relief-zone/about); gas,
   $3.8759 a gallon (AAA New Jersey average, November 19, 2026, https://gasprices.aaa.com/?state=NJ);
   31 mpg (2018 Nissan Altima); 22 miles round trip (Google Maps); parking; 21 workdays a month.
-- `data/parking_garages.csv`: 5 garages near Penn Station on SpotHero (https://spothero.com,
-  monthly, total price with fees, November 24, 2026); their average, $460.20, is the parking price.
-- Gas prices and SpotHero prices change daily, so screenshots of what I saw are in
-  `data/screenshots/`.
+- `data/parking_garages.csv`: 5 garages near Penn Station on SpotHero
+  (https://spothero.com/destination/nyc/new-york-penn-station-parking, monthly, total price with
+  fees, November 24, 2026); their average, $460.20, is the parking price.
+- Gas prices, parking prices, and Google's ranges change daily, so these links show today's values;
+  the CSVs record what I saw and the date I checked it.
 
 **Requested: Borough of Rutherford, commuter parking permit records (OPRA).** Requested from the
 Borough Clerk on October 30, 2026: the number of monthly commuter parking permits issued for each
@@ -72,8 +75,7 @@ NJ Transit, Google Maps, AAA, and SpotHero have no files to download for these n
 files in `data/` were typed by hand: `njt_fares.csv`, `transit_times.csv`, `drive_times.csv`,
 `car_costs.csv`, and `parking_garages.csv`. For each:
 
-1. Look up: I looked each number up on the source named above, on the date named above, and saved a
-   screenshot (in `data/screenshots/`).
+1. Look up: I looked each number up on the source named above, on the date named above.
 2. Type: I typed one row per item into a new CSV, with numbers only (no `$` or "min").
 3. Source: each row has its source and the date I checked it.
 4. Missing on purpose: car has no monthly pass, so its price in `njt_fares.csv` is left blank (it
@@ -120,7 +122,6 @@ data/
   transit_times.csv                        # Source 3, typed by hand
   drive_times.csv, car_costs.csv,          # Source 4, typed by hand
     parking_garages.csv
-  screenshots/                             # what I saw on each website, to check the typed numbers
   commute_clean.csv, commute_clean_bergen.csv                   # made by 01_import.R
   fares_clean.csv, transit_times_clean.csv,                     # made by 01_import.R
     drive_times_clean.csv, car_cost_clean.csv
