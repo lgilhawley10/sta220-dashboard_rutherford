@@ -59,7 +59,7 @@ checked November 24, 2026.
 **Requested: Borough of Rutherford, commuter parking permit records (OPRA).** Requested from the
 Borough Clerk on October 30, 2026: the number of monthly commuter parking permits issued for each
 Borough lot near Rutherford station, by month, January 2022 to September 2026, and any waiting
-list (names, addresses, and plates redacted). [UPDATE: what came back, and what I did with it.]
+list (names, addresses, and plates redacted).
 The request and every response are in the research log.
 
 **Disclaimer.** This project uses data from the U.S. Census Bureau, NJ Transit, the Port Authority
@@ -131,7 +131,7 @@ output/
   figures/time_cost.png                    # made by 04_time_cost.R
 app/
   app.R                                    # the dashboard
-  data/                                    # copies of2026
+  data/                                    # copies of the two merged files, made by 02_merge.R
 research_log.docx                          # research log: timeline, OPRA, coding decisions, AI use
 gilhawley_luke_final_project.docx          # 1-page executive summary
 ```
@@ -161,5 +161,4 @@ From `02_merge.R`, Figure 2:
 
 ## Who made it, and when was it last updated?
 
-Luke Gilhawley, The College of New Jersey
-December 10, 2026
+Luke Gilhawley, The College of New Jersey. Last updated December 10, 2026.
