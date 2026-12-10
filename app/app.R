@@ -1,16 +1,15 @@
-# app.R
-# A base dashboard to edit for your final project. See "Using the Dashboard Template."
-# Based on "Hello Shiny!" https://shiny.posit.co/r/gallery/start-simple/faithful/
+# app/app.R
+# The dashboard: Train, Bus, or Car? Commuting from Rutherford to Midtown Manhattan.
+#   In:  app/data/commute_merged.csv and app/data/time_cost_merged.csv (made by 02_merge.R)
+# Built from the class dashboard template, based on "Hello Shiny!"
+# https://shiny.posit.co/r/gallery/start-simple/faithful/
 
 library(shiny)
 library(tidyverse)
-library(ggiraph)
+library(ggiraph)       # points show a label when you hover over them
 
 
 # The Data ---------------------------------------------------------------------------------------
-
-# Save your cleaned data in app/data/, then delete the # below.
-# Yes, you will have cleaned data in two places in your repo.
 
 # Figure 1. Made by scripts/02_merge.R. One row is one place (Rutherford or Bergen County) and one mode (bus, car, or train): 6 rows.
 commute_merged <- read_csv(
@@ -18,7 +17,7 @@ commute_merged <- read_csv(
   col_types = cols(geo_id = col_character())
 )
 
-# Figure 2. Made by scripts/02_merge.R. One row is one trip (train, bus, or car): 20 rows.
+# Figure 2. Made by scripts/02_merge.R. One row is one trip (train, bus, or car): 28 rows.
 time_cost_merged <- read_csv(
   "data/time_cost_merged.csv",
   col_types = cols(depart_time = col_character())
@@ -31,14 +30,14 @@ time_cost_merged <- time_cost_merged |>
   mutate(times = paste(depart_time, collapse = ", ")) |>
   ungroup()
 
-# The typical trip for each mode, for the labels on Figure 2
+# The typical trip for each mode, for the labels on Figure 2.
 labels <- time_cost_merged |>
   group_by(mode) |>
   summarize(
     average_minutes = round(mean(minutes)),
     monthly_cost = round(mean(monthly_cost))
   ) |>
-  mutate(label = paste0(str_to_title(mode), ": about ", average_minutes, "min, $", monthly_cost, " a month"))
+  mutate(label = paste0(str_to_title(mode), ": about ", average_minutes, " min, $", monthly_cost, " a month"))
 
 # The UI (what the reader sees) ------------------------------------------------------------------
 
@@ -59,7 +58,9 @@ ui <- fluidPage(
   p("The train is the fastest (about 31 minutes to Penn Station) at $260 a month. The bus takes about 4 minutes longer (about 35 minutes to Port Authority) but costs $110 less, at $150. Driving is the slowest (about 44 minutes) and costs about $997 a month in tolls, gas, and parking: almost four times the train."),
   
   h3("What this dashboard cannot tell you"),
-  p("The times are what the schedule and Google Maps expect, not delays on a bad day. They also leave out getting to the station and the walk or subway after you arrive in Manhattan. Driving costs are estimates based on one car (31 miles per gallon) and the average price of 5 garages near Penn Station. The Census numbers come from a survey of a small town, so they are not exact.")  
+  p("The times are what the schedule and Google Maps expect, not delays on a bad day. They also leave out getting to the station and the walk or subway after you arrive in Manhattan. Google Maps gives each drive as a range, so each car point is the middle of that range. Driving costs are estimates based on one car (31 miles per gallon) and the average price of 5 garages near Penn Station. The Census numbers come from a survey of a small town, so they are not exact."),
+  
+  p("This dashboard uses data from the U.S. Census Bureau, NJ Transit, the Port Authority of New York and New Jersey, and the MTA, but it is not endorsed or certified by any of them. Conclusions drawn from these data are my own.")
 )
 
 
@@ -135,7 +136,7 @@ server <- function(input, output) {
       scale_y_continuous(limits = c(0, 1100), labels = scales::dollar) +
       labs(
         title    = "The bus costs $110 a month less than the train and takes about 4 minutes longer;\ndriving is the slowest and costs almost four times as much as the train",
-        subtitle = "Each point is one trip from Rutherford to Midtown leaving between 6 and 9 AM on a Tuesday",
+        subtitle = "Each point is one trip from Rutherford to Midtown leaving between 6 and 9 AM on a Tuesday.",
         x        = "Travel time (minutes)",
         y        = "Monthly cost",
         caption  = paste0(

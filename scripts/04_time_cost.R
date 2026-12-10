@@ -1,7 +1,6 @@
 # scripts/04_time_cost.R
-# Figure 2: from Rutherford to Midtown, which way of getting to work is fastest, and what does each
-# cost a month?
-#   Scatter plot: each point is one weekday morning trip.
+# Figure 2: from Rutherford to Midtown, which way of getting to work is fastest, and what does each cost a month?
+#   Scatter plot: each point is one trip leaving between 6 and 9 AM on a Tuesday.
 #   In:  data/time_cost_merged.csv (made by 02_merge.R)
 #   Out: output/figures/time_cost.png
 # Run 01_import.R and 02_merge.R first.
@@ -16,7 +15,7 @@ time_cost_merged <- read_csv(
   col_types = cols(depart_time = col_character())   # a clock time like "06:14": keep it as text
 )
 
-# One row is one trip: one point each. Expect 20 rows and 4 columns.
+# One row is one trip: one point each. Expect 28 rows and 4 columns.
 dim(time_cost_merged)
 names(time_cost_merged)
 summary(time_cost_merged)
@@ -33,7 +32,9 @@ mode_summary <- time_cost_merged |>
     monthly_cost = round(mean(monthly_cost))
   )
 
-# Expect bus: 9 trips, 35 minutes, $150; car: 5, 46, $997; train: 6, 31, $260
+# Expect bus: 9 trips, 35 minutes, $150
+#        car: 13, 44, $997
+#        train: 6, 31, $260
 mode_summary
 
 # A label for each mode, placed at its average trip
@@ -66,7 +67,7 @@ fig2 <- ggplot(
   scale_y_continuous(limits = c(0, 1100), labels = scales::dollar) +
   labs(
     title    = "The bus costs $110 a month less than the train and takes about 4 minutes longer;\ndriving is the slowest and costs almost four times as much as the train",
-    subtitle = "Each point is one trip from Rutherford to Midtown leaving between 6 and 9 AM on a weekday.",
+    subtitle = "Each point is one trip from Rutherford to Midtown leaving between 6 and 9 AM on a Tuesday",
     x        = "Travel time (minutes)",
     y        = "Monthly cost",
     caption  = paste0(
@@ -76,10 +77,10 @@ fig2 <- ggplot(
     ),
     # alt text does not show on the plot; a Shiny app can pass it to screen readers
     alt      = paste(
-      "Scatterplot of 20 weekday morning trips from Rutherford to Midtown Manhattan. The x-axis is travel time",
+      "Scatterplot of 28 weekday morning trips from Rutherford to Midtown Manhattan. The x-axis is travel time",
       "in minutes; the y-axis is monthly cost. The 6 train trips take 29 to 34 minutes (about 31) and cost $260",
-      "a month. The 9 bus trips take 29 to 36 minutes (about 35) and cost $150. The 5 drives take 41 to 51",
-      "minutes (about 46) and cost about $997 a month in tolls, gas, and parking."
+      "a month. The 9 bus trips take 29 to 36 minutes (about 35) and cost $150. The 13 drives take 31.5 to 47.5",
+      "minutes (about 44) and cost about $997 a month in tolls, gas, and parking."
     )
   ) +
   theme(

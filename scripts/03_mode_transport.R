@@ -1,9 +1,8 @@
-# scripts/03_mode_share.R
-# Figure 1: how do Rutherford's commuters get to work, compared with Bergen County and New Jersey?
+# scripts/03_mode_transport.R
+# Figure 1: how do Rutherford's commuters get to work, compared with Bergen County?
 #   In:  data/commute_merged.csv (made by 02_merge.R)
-#   Out: output/figures/mode_share.png
+#   Out: output/figures/mode_transport.png
 # Run 01_import.R and 02_merge.R first.
-
 
 # Packages and Load the Data ---------------------------------------------------------------------
 
@@ -14,7 +13,7 @@ commute_merged <- read_csv(
   col_types = cols(geo_id = col_character())
 )
 
-# One row is one place and one mode: one bar each. Expect 6 rows and 10 columns.
+# One row is one place and one mode. Expect 6 rows and 10 columns.
 dim(commute_merged)
 names(commute_merged)
 summary(commute_merged)
@@ -29,7 +28,7 @@ fig1 <- ggplot(
   commute_merged,
   aes(
     x = pct,
-    y = place,     # sorts the bars by size: Rutherford, Bergen County, New Jersey
+    y = place,     
     fill = place
   )
 ) +
@@ -42,7 +41,8 @@ fig1 <- ggplot(
   ) +
   scale_x_continuous(limits = c(0, 100)) +                     
   labs(
-    title    = "Rutherford commuters take the train almost 3 times\nas often as Bergen County commuters",    subtitle = "Percent of commuters who get to work each way, Rutherford and Bergen County\n(commuters = all workers minus those who work from home)",
+    title    = "Rutherford commuters take the train almost 3 times\nas often as Bergen County commuters",
+    subtitle = "Percent of commuters who get to work each way, Rutherford and Bergen County\n(commuters = all workers minus those who work from home)",
     x        = "Percent of commuters, 2020-2024",
     y        = NULL,
     caption  = "Source: U.S. Census Bureau, American Community Survey 2020-2024 (5-year), table B08301.",

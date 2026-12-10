@@ -1,6 +1,13 @@
 # scripts/02_merge.R
-# Puts my two clean sources together: how Rutherford, Bergen County get to work
-
+# Puts my clean sources together for each figure:
+#   Figure 1: how Rutherford & Bergen County get to work
+#         In:  data/commute_clean.csv, data/commute_clean_bergen.csv, data/fares_clean.csv
+#         Out: data/commute_merged.csv
+#   Figure 2: each train, bus, and car trip, with that mode's monthly cost
+#         In:  data/transit_times_clean.csv, data/drive_times_clean.csv, data/fares_clean.csv,
+#                  data/car_cost_clean.csv
+#         Out: data/time_cost_merged.csv
+# Run 01_import.R first.
 
 # Packages and Load the Data ---------------------------------------------------------------------
 
@@ -17,7 +24,7 @@ dim(commute)
 names(commute)
 summary(commute)
 
-# The benchmark, made by 01_import.R. Expect 1 row and 8 columns each.
+# The benchmark, made by 01_import.R. Expect 1 row and 8 columns.
 commute_bergen <- read_csv(
   "data/commute_clean_bergen.csv",
   col_types = cols(geo_id = col_character())
@@ -33,18 +40,18 @@ dim(fares)
 names(fares)
 summary(fares)
 
-# Rutherford and the benchmark, stacked into one table
-three_places <- commute |>
+# Rutherford and the benchmark, stacked into one table.
+places <- commute |>
   filter(str_detect(name, "^Rutherford borough")) |>
   bind_rows(commute_bergen) |>
-  mutate(place = str_remove_all(name, " borough|, Bergen County|, New Jersey"))   # short names for the labels
+  mutate(place = str_remove_all(name, " borough|, Bergen County|, New Jersey"))
 
 # Expect 2 rows: Rutherford, Bergen County
-dim(three_places)
-three_places$place
+dim(places)
+places$place
 
-# One row becomes one place and one mode, and each count becomes a percent of commuters
-mode_share <- three_places |>
+# One row becomes one place and one mode, and each count becomes a percent of commuters.
+mode_share <- places |>
   pivot_longer(
     cols = c(car, bus, train),
     names_to = "mode",
@@ -53,7 +60,7 @@ mode_share <- three_places |>
   mutate(pct = round(riders / commuters * 100, 1)) |> 
   select(geo_id, place, mode, riders, commuters, pct)
 
-# One row is one place and one mode. Expect 6 rows (2 places x 3 modes) and 6 columns
+# One row is one place and one mode. Expect 6 rows and 6 columns.
 dim(mode_share)
 names(mode_share)
 summary(mode_share)
@@ -71,7 +78,6 @@ fares |>
   count(mode) |>
   filter(n > 1)
 
-
 # Can These Be Merged? (Step 3) ------------------------------------------------------------------
 # My answers to the five questions:
 #
@@ -79,7 +85,7 @@ fares |>
 #                     work; a row of fares is one way of getting to work. Every place gets the
 #                     same price for a mode, which is fine as a monthly pass costs the same no
 #                     matter how many people buy it.
-#   Time              ACS: 2020-2024 (5-year). Fares: checked on 11 / 6, so they are today's
+#   Time              ACS: 2020-2024 (5-year). Fares: checked on November 6, 2026, so they are today's
 #                     prices. Not the same.
 #   Key               mode, spelled the same way in both ("car", "bus", "train").
 #   Format            mode is lowercase text in both. monthly_pass is a number in dollars.
@@ -117,12 +123,10 @@ summary(commute_merged)
 commute_merged |>
   select(place, mode, pct, monthly_pass)
 
-
 # Save (Step 6) ----------------------------------------------------------------------------------
 
 write_csv(commute_merged, "data/commute_merged.csv")
 write_csv(commute_merged, "app/data/commute_merged.csv")
-
 
 
 # Figure 2: Load the Data ------------------------------------------------------------------------
@@ -144,7 +148,7 @@ drive_times <- read_csv(
   "data/drive_times_clean.csv",
   col_types = cols(depart_time = col_character())
 )
-# One row is one weekday drive. Expect 5 rows and 3 columns.
+# One row is one weekday drive. Expect 13 rows and 3 columns.
 dim(drive_times)
 names(drive_times)
 summary(drive_times)
@@ -184,8 +188,8 @@ fares |>
 #                     mode; car_cost is one row for the car. Every trip by the same mode gets the
 #                     same monthly cost, which is right: a monthly pass (or the car's monthly cost)
 #                     does not depend on which train or bus you take.
-#   Time              Trips: weekday mornings in early December 2026. Costs: checked in November
-#                     2026. Close enough; the caption says both.
+#   Time              Trips: Tuesday mornings in December 2026 (trains and buses December 1, / drives December 8). 
+#                     Costs: checked in November 2026. Close enough; the caption says both.
 #   Key               mode, spelled the same everywhere ("train", "bus", "car").
 #   Format            mode is lowercase text everywhere; minutes, monthly_pass, and monthly_cost are
 #                     numbers.
@@ -203,7 +207,7 @@ fares |>
 # buses
 trips <- bind_rows(transit_times, drive_times)
 
-# One row is one trip. Expect 20 rows (6 trains, 9 buses, 5 drives) and 3 columns.
+# One row is one trip. Expect 28 rows (6 trains, 9 buses, 13 drives) and 3 columns.
 dim(trips)
 
 trips |>
@@ -229,7 +233,7 @@ costs |>
 # Figure 2: Predict, Then Check (Step 5) ---------------------------------------------------------
 
 # Before the merge, what I expect:
-# 1) Rows: 20, the same as trips (trips is the left table)
+# 1) Rows: 28, the same as trips (trips is the left table)
 # 2) Columns: 3 (trips) + 1 (2 in costs - key) = 4
 # 3) Drops: none
 
@@ -245,8 +249,7 @@ anti_join(costs, trips, by = "mode")   # expect 0 rows
 time_cost_merged <- trips |>
   left_join(costs, by = "mode")
 
-# Three checks after the merge: expect 20 rows and 4 columns, and no NA in minutes or monthly_cost.
-# Expect minutes and monthly_cost to be quantitative.
+# Three checks after the merge: expect 28 rows and 4 columns, and no NA in minutes or monthly_cost.
 dim(time_cost_merged)
 names(time_cost_merged)
 summary(time_cost_merged)
@@ -255,6 +258,4 @@ summary(time_cost_merged)
 # Figure 2: Save (Step 6) ------------------------------------------------------------------------
 
 write_csv(time_cost_merged, "data/time_cost_merged.csv")
-
-# The dashboard reads its own copy: everything the app needs has to be inside app/
 write_csv(time_cost_merged, "app/data/time_cost_merged.csv")
